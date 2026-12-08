@@ -1,0 +1,111 @@
+# Goal: one complete world-frame gripper-TCP planning request.
+#
+# Coordinate contract:
+#   base_pose    = world_M_base, pose of cfg.baseName in the configured world.
+#   target_pose  = world_M_tcp_goal for the single-target/legacy case.
+#   target_poses = optional ordered sequence of world_M_tcp_goal poses.
+#
+# If target_poses is empty, the node plans one segment to target_pose.
+# If target_poses contains N poses, the node plans N continuous segments in
+# order. Segment i+1 starts from the final joint state of segment i.
+#
+# The manufacturer sphere/cylinder pre-check may internally recover the
+# corresponding flange/P-point pose, but IK, RRT terminal validation and the
+# returned terminal pose always use cfg.eeName, normally gripper_tcp.
+
+# Robot base pose relative to the configured world frame.
+# header.frame_id should be the configured world frame, normally "world".
+geometry_msgs/PoseStamped base_pose
+
+# Optional robot start state. Production use: leave position empty so the node
+# reads the latest real /joint_states feedback. Offline tests may explicitly
+# fill cfg.qPlanningStart here.
+sensor_msgs/JointState start_state
+
+# Desired gripper-end TCP pose for the single-target/legacy case.
+geometry_msgs/PoseStamped target_pose
+
+# Optional ordered gripper-end TCP target sequence. Empty means target_pose only.
+geometry_msgs/PoseStamped[] target_poses
+
+# "pedestal" or "table". Empty means use the node/config default.
+string mounting_mode
+
+# Full algorithm computation-time budget. For a target sequence, this is applied
+# to each segment unless the implementation/config enforces a stricter internal
+# budget.
+# <= 0 means use cfg.planning.totalTime.
+float64 allowed_computation_time
+
+# Desired robot execution duration per segment. <= 0 means use
+# cfg.trajectory.desiredTime.
+float64 desired_trajectory_time
+
+uint32 random_seed
+bool return_diagnostics
+---
+# Result
+bool success
+int32 error_code
+string message
+
+# Standard ROS trajectory contract. Every point contains:
+#   time_from_start, positions, velocities, accelerations.
+trajectory_msgs/JointTrajectory trajectory
+sensor_msgs/JointState selected_goal_state
+
+# Requested base and TCP goals echoed after validation.
+geometry_msgs/PoseStamped accepted_base_pose
+geometry_msgs/PoseStamped accepted_target_pose
+geometry_msgs/PoseStamped[] accepted_target_poses
+
+# TCP pose reached by FK at the final returned joint state, plus one pose per
+# successful segment when a target sequence was requested.
+geometry_msgs/PoseStamped achieved_tcp_pose
+geometry_msgs/PoseStamped[] achieved_tcp_poses
+
+float64 computation_time
+float64 ik_time
+float64 trajectory_planning_time
+float64 execution_time
+float64 sample_time
+
+uint32 target_count
+# 0-based failed target index; UINT32_MAX means no failed target.
+uint32 failed_target_index
+uint32 goal_candidate_count
+
+# ROS message uses 0-based index; UINT32_MAX means no candidate selected.
+uint32 selected_goal_candidate_index
+
+float64 position_error
+float64 orientation_error
+
+string workspace_reason
+string ik_reason
+string trajectory_reason
+
+# Per-segment diagnostics. Length is target_count for successful sequence;
+# when a sequence fails, entries up to and including the failed segment may exist.
+float64[] segment_computation_times
+float64[] segment_execution_times
+string[] segment_reasons
+string[] segment_workspace_reasons
+string[] segment_ik_reasons
+string[] segment_trajectory_reasons
+
+# Model-frame contract used by this request.
+string tcp_frame_name
+string flange_frame_name
+string tcp_source
+
+# "latest_joint_states" for production, "action_goal" for explicit tests.
+string start_state_source
+---
+# Feedback
+string stage
+float32 progress
+uint32 iteration
+uint32 start_tree_nodes
+uint32 goal_tree_nodes
+string detail

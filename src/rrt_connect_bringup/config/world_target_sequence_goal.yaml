@@ -1,0 +1,26 @@
+action_name: /rrt_connect/plan_world_target
+world_frame: world
+mounting_mode: pedestal
+
+base_xyz_world: [0.0, -0.2, 0.93]
+base_rpy_deg: [0.0, 180.0, 90.0]
+
+# Ordered TCP target sequence. Each row is one cfg.eeName target position.
+target_xyz_world:
+  - [0.20,  0.10, 0.45]
+  - [0.30, -0.10, 0.45]
+  - [0.40,  0.10, 0.45]
+  - [0.20,  0.40, 0.45]
+  - [0.20,  0.10, 0.15]
+# One RPY row means the same orientation is used for every target.
+target_rpy_deg: [-90.0, 0.0, 0.0]
+
+# Production default: leave empty so the node uses latest /joint_states.
+joint_names: []
+start_positions: []
+
+allowed_computation_time: 29.0
+desired_trajectory_time: 8.0
+random_seed: 1
+return_diagnostics: true
+output_file: ~/rrt_connect_outputs/world_target_sequence.mat

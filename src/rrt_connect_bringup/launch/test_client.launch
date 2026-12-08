@@ -1,0 +1,9 @@
+<launch>
+  <node pkg="rrt_connect_bringup"
+        type="send_joint_goal.py"
+        name="send_rrt_connect_goal"
+        output="screen">
+    <rosparam command="load"
+              file="$(find rrt_connect_bringup)/config/test_goal.yaml"/>
+  </node>
+</launch>

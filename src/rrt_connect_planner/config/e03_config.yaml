@@ -1,0 +1,468 @@
+# E03 单臂运动规划默认配置
+# Step 08：解析IK准备、MoveIt IKFast服务、快速轨迹入口。
+version: v18_analytical_first_single_certificate_c2_toppra
+mountingMode: pedestal
+frames:
+  worldName: world
+  baseXYZWorld:
+  - 0.15
+  - -0.15
+  - 0.75
+  baseRPYWorld:
+  - 0.0
+  - 3.141592653589793
+  - 0.0
+baseName: elfin_base_link
+flangeName: elfin_end_link
+eeName: gripper_tcp
+robotModel:
+  descriptionPackage: elfin_description
+  urdfRelativePath: urdf/elfin3.urdf
+  urdfPath: null
+  gripperLength: 0.08
+  gripperWidth: 0.04
+  gripperHeight: 0.03
+  gripperBodyFrameName: gripper_body
+  # Prefer the real gripper/TCP and collision geometry already present in URDF.
+  useUrdfTcpIfAvailable: true
+  # Temporary fallback for the current bare-arm URDF only. Disable this once
+  # the real gripper URDF contains eeName (gripper_tcp).
+  addVirtualGripperIfMissing: true
+  loadVisualModel: true
+  loadCollisionModel: true
+  addAllCollisionPairs: false
+nq: 6
+jointNames:
+- elfin_joint1
+- elfin_joint2
+- elfin_joint3
+- elfin_joint4
+- elfin_joint5
+- elfin_joint6
+qMin:
+- -3.14
+- -2.35
+- -2.61
+- -3.14
+- -2.56
+- -3.14
+qMax:
+- 3.14
+- 2.35
+- 2.61
+- 3.14
+- 2.56
+- 3.14
+manufacturer:
+  optionalJoint6Limit:
+  - -6.283185307179586
+  - 6.283185307179586
+  payloadKg: 5.0
+  massKg: 24.0
+  maximumReach: 0.99
+  workspaceInnerCylinderRadius: 0.145
+  workspaceCenterBody: elfin_link1
+  mountingDiameter: 0.156
+  repeatability: 2.0e-05
+  maximumToolSpeed: 2.0
+qdMax:
+- 1.57
+- 1.57
+- 1.57
+- 1.57
+- 1.57
+- 1.57
+qHome:
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+qPlanningStart:
+- 0.0
+- -0.7853981633974483
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+toolLength: 0.08
+toolCollision:
+  length: 0.08
+  radius: 0.035
+positionSafetyMargin:
+- 0.08726646259971647
+- 0.08726646259971647
+- 0.08726646259971647
+- 0.08726646259971647
+- 0.08726646259971647
+- 0.08726646259971647
+velocitySafetyFactor: 0.6
+controlPeriod: 0.01
+velocityRampTime: 0.5
+positionTolerance: 0.001
+orientationTolerance: 0.017453292519943295
+jointTolerance: 0.0017453292519943296
+planning:
+  totalTime: 29.0
+  reserveTime: 1.0
+  ikTime: 5.0
+  rrtTime: 15.0
+  postProcessTime: 9.0
+  minimumTrajectoryPlanningBudget: 2.0
+  quickProbeTimePerGoal: 1.25
+  retryBestGoalWithRemainingTime: false
+ik:
+  maxSeedConfigurations: 192
+  maxAttempts: 192
+  exactPoseSeedCount: 192
+  randomSeed: 1
+  useLowDiscrepancySeeds: true
+  useAnalyticalIK: true
+  analyticalFunctionName: e03_analytical_ik_generated
+  analyticalTimeFraction: 0.75
+  analyticalMaximumTargetVariants: 256
+  analyticalMaximumSolutionsPerVariant: 8
+  numericReserveTime: 0.75
+  exactDuplicateTolerance: 1.0e-07
+  allowEquivalentToolRoll: false
+  localToolRollCandidates: 0
+  allowAdaptiveApproach: false
+  localApproachTiltPairs:
+  - - 0.0
+    - 0.0
+  weights:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 3.0
+  - 3.0
+  - 3.0
+  allowPositionOnlyFallback: false
+  alwaysAugmentPositionOnly: false
+  positionOnlyReserveTime: 1.5
+  positionOnlyWeights:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 3.0
+  - 3.0
+  - 3.0
+  maxIterations: 70
+  solutionTolerance: 1.0e-06
+  allowRandomRestart: false
+  returnFirstValid: false
+  pinocchioDamping: 1.0e-06
+  pinocchioIntegrationStep: 0.2
+  pinocchioMaximumVelocityNorm: 1.0
+  pinocchioStagnationTolerance: 1.0e-10
+  pinocchioStagnationIterations: 10
+  deduplicationTolerance: 0.03490658503988659
+  maxGoalCandidates: 16
+  score:
+    jointDistance: 1.0
+    jointLimit: 0.25
+    poseResidual: 0.001
+    orientationDeviation: 0.08
+  preferredBaseBranchChange: 1.7453292519943295
+  tryDirectConnection: true
+  directConnectionTimePerGoal: 0.2
+  analyticalPreparationBackend: python_module
+  analyticalPythonGeneratorCommand: []
+  analyticalBackend: python_module
+  analyticalMoveItService: /compute_ik
+  analyticalMoveItPlanningGroup: manipulator
+  analyticalIKFastRobotName: e03
+  analyticalIKFastBaseLink: elfin_base_link
+  analyticalIKFastTipLink: elfin_end_link
+  analyticalServiceWaitTimeout: 5.0
+  analyticalServiceSolveTimeout: 0.05
+rrt:
+  maxIterations: 30000
+  randomSeed: 1
+  useParallelPortfolio: false
+  portfolioWorkerCount: 4
+  portfolioSeedStride: 1009
+  portfolioFusionTime: 0.0
+  portfolioFusionCandidateCount: 64
+  searchResolutionScale: 6.0
+  maximumSearchJointStep: 0.10471975511965978
+  extendStep: 0.12
+  adaptivePartialExtension: true
+  minimumPartialProgress: 0.004
+  adaptiveStepReduction: 0.65
+  minimumAdaptiveStep: 0.02
+  goalBias: 0.05
+  maximumGoalBias: 0.12
+  guideConfigurations: []
+  startRetractionOffsets:
+  - - 0.2617993877991494
+    - 0.0
+    - 0.2617993877991494
+    - 0.0
+    - 0.0
+    - 0.0
+  - - 0.2617993877991494
+    - -0.2617993877991494
+    - 0.2617993877991494
+    - 0.0
+    - 0.0
+    - 0.0
+  - - 0.2617993877991494
+    - -0.2617993877991494
+    - 1.0471975511965976
+    - 0.0
+    - 0.0
+    - 0.0
+  guideSampleRate: 0.1
+  oppositeTreeSampleRate: 0.08
+  repairSampleRate: 0.1
+  informedSampleRate: 0.08
+  informedCorridorRadius: 0.46
+  localTreeSampleRate: 0.12
+  localTreeSampleRadius: 0.08
+  repairRadius: 0.08
+  repairQueueLimit: 48
+  repairsPerFailure: 4
+  useLowDiscrepancySampling: true
+  useMultiGoalForest: true
+  useCombinedFastSearchCollision: true
+  useDynamicDomain: true
+  dynamicDomainRadius: 0.28
+  dynamicDomainShrinkFactor: 0.82
+  minimumDynamicDomainRadius: 0.08
+  useBridgeTest: true
+  bridgeTestPeriod: 10
+  bridgeTestRadius: 0.1
+  bridgeTestAttempts: 1
+  bridgeFailureCooldownThreshold: 24
+  bridgeCooldownMultiplier: 4
+  directEdgeTimePerGoal: 1.0
+  maximumDirectGoalChecks: 4
+  maximumConnectExtensionsPerSlice: 5
+  maximumConnectTimePerSlice: 0.12
+  failurePenaltyDistance: 0.035
+  maximumFailurePenaltyCount: 16
+  duplicateNodeTolerance: 0.00375
+  shareBudgetAcrossGoals: true
+postprocess:
+  shortcutAttempts: 160
+  shortcutTime: 1.25
+  rawValidationTime: 0.2
+  smoothingMethod: cubic
+  smoothDegree: 3
+  smoothingSampleCount: 48
+  controlPointStep: 0.17453292519943295
+  smoothingRefinementFactors:
+  - 1.0
+  - 0.65
+  - 0.4
+  - 0.25
+  - 0.15
+  smoothingValidationTime: 10.5
+  fallbackToShortcut: false
+  requireC2Cubic: true
+  maximumSmoothedLengthRatio: 1.05
+  nonlocalRepeatTolerance: 0.0025
+  finalCollisionTime: 0.8
+  minimumTailTime: 0.75
+  minimumShortcutTime: 0.5
+  minimumSmoothingTime: 1.5
+trajectory:
+  desiredTime: 8.0
+  maximumExecutionTime: 8.0
+  enforceMaximumExecutionTime: true
+  preferTOPPRA: true
+  requireTOPPRA: true
+  autoScaleIfInfeasible: true
+  timeScaleSafetyFactor: 1.001
+  limitSafetyFactor: 1.0
+  solverSamples: 600
+  checkToppCollision: false
+  checkFinalControlCollision: true
+runtime:
+  enableFixedBaseCollisionFastPath: true
+  storeTrees: false
+  returnSimulinkInput: true
+  printSummary: true
+  failOnError: false
+visualization:
+  createGif: true
+  frameRate: 20
+  maxAnimationJointStep: 0.03490658503988659
+  # Matplotlib camera [azimuth, elevation] in degrees.
+  # -45 deg is the +X-side view, opposite to the previous 135 deg -X-side view.
+  viewAngle:
+  - -45.0
+  - 25.0
+  livePause: false
+diagnostics:
+  directPathAuditTime: 5.0
+collision:
+  backend: pinocchio_hppfcl
+  checkSelfCollision: true
+  checkEnvironment: true
+  skipParentCollision: true
+  tableSafetyMargin: 0.0
+  pedestalSafetyMargin: 0.0
+  defaultBoxSafetyMargin:
+  - 0.03
+  - 0.03
+  - 0.03
+  minimumDistance: 0.0
+  maxJointStep: 0.017453292519943295
+  validationStep: 0.015
+  maxEdgeSamples: 1000
+  zeroEdgeTolerance: 1.0e-12
+  allowedPairs: []
+  useBoxes: true
+  useTable: true
+  allowedBaseContactBodies:
+  - elfin_base_link
+  - elfin_base
+  computeMinimumDistances: false
+  fastEnvironmentFirst: true
+environment:
+  table:
+    name: table
+    frame: world
+    size:
+    - 1.0
+    - 1.0
+    - 0.08
+    xyz:
+    - 0.0
+    - 0.0
+    - -0.04
+    rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+  pedestal:
+    name: pedestal
+    frame: elfin_base_link
+    size:
+    - 0.3
+    - 0.3
+    - 0.1
+    rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+  boxes:
+  - name: left_box
+    enabled: true
+    frame: world
+    type: box
+    size:
+    - 0.3
+    - 0.4
+    - 0.8
+    xyz:
+    - -0.35
+    - 0.3
+    - 0.4
+    rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    safetyMargin:
+    - 0.02
+    - 0.02
+    - 0.02
+  - name: right_post
+    enabled: true
+    frame: world
+    type: box
+    size:
+    - 1.0
+    - 0.6
+    - 0.8
+    xyz:
+    - 0.0
+    - -0.8
+    - 0.4
+    rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    safetyMargin:
+    - 0.02
+    - 0.02
+    - 0.02
+  - name: forbidden_area
+    enabled: true
+    frame: world
+    type: forbidden_box
+    rearDepth: 1.0
+    rearWidth: 1.4
+    rearHeight: 2.0
+    rearExtraClearance: 0.03
+    rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    safetyMargin:
+    - 0.02
+    - 0.02
+    - 0.02
+  harvestRegion:
+    enabled: true
+    name: harvest_workspace
+    frame: world
+    size:
+    - 0.3
+    - 0.4
+    - 0.75
+    xyz:
+    - 0.35
+    - 0.3
+    - 0.425
+    rpy:
+    - 0.0
+    - 0.0
+    - 0.0
+    color:
+    - 0.15
+    - 0.85
+    - 0.45
+    faceAlpha: 0.16
+    edgeAlpha: 0.65
+    priorCheck:
+      enabled: true
+      gridSize:
+      - 3
+      - 3
+      - 3
+      targetRPYWorld:
+      - -1.5707963267948966
+      - 0.0
+      - 0.0
+      ikTimePerPoint: 0.4
+      ikSeedCount: 48
+      placementMargin: 0.05
+harvest:
+  cropSize:
+  - 0.3
+  - 0.3
+  - 0.8
+  cropMin:
+  - 0.0
+  - 0.1
+  - 0.0
+  certifiedConnectedTcpMin:
+  - 0.15
+  - 0.1
+  - null
+  nominalTargetRPYWorld:
+  - -1.5707963267948966
+  - 0.0
+  - 0.0
+  recommendedBaseXYZWorld:
+  - 0.15
+  - -0.15
+  - 0.75
+  recommendedBaseRPYWorld:
+  - 0.0
+  - 3.141592653589793
+  - 0.0

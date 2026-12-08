@@ -1,0 +1,38 @@
+<launch>
+  <!-- 世界TCP目标：工作空间几何预检查 + 精确碰撞IK + 三维分类显示 -->
+  <arg name="mounting_mode" default="pedestal"/>
+  <arg name="config_file" default="$(find rrt_connect_planner)/config/e03_config.yaml"/>
+  <arg name="urdf_file" default=""/>
+
+  <arg name="base_xyz_world" default="[0.0, 0.0, 0.0]"/>
+  <arg name="base_rpy_deg" default="[0.0, 0.0, 0.0]"/>
+  <arg name="target_xyz_world" default="[0.5, 0.0, 0.35]"/>
+  <arg name="target_rpy_deg" default="[0.0, 90.0, 0.0]"/>
+
+  <arg name="run_harvest_prior" default="true"/>
+  <!-- Matplotlib view [azimuth,elevation] deg. -45 means from +X side; 135 is the opposite -X side. -->
+  <arg name="view_azimuth" default="-45.0"/>
+  <arg name="view_elevation" default="25.0"/>
+  <arg name="show_window" default="true"/>
+  <arg name="block_window" default="true"/>
+  <arg name="figure_file" default=""/>
+
+  <node pkg="rrt_connect_planner"
+        type="test_goal_workspace_feasibility.py"
+        name="test_goal_workspace_feasibility"
+        output="screen">
+    <param name="mounting_mode" value="$(arg mounting_mode)"/>
+    <param name="config_file" value="$(arg config_file)"/>
+    <param name="urdf_file" value="$(arg urdf_file)"/>
+    <rosparam param="base_xyz_world" subst_value="true">$(arg base_xyz_world)</rosparam>
+    <rosparam param="base_rpy_deg" subst_value="true">$(arg base_rpy_deg)</rosparam>
+    <rosparam param="target_xyz_world" subst_value="true">$(arg target_xyz_world)</rosparam>
+    <rosparam param="target_rpy_deg" subst_value="true">$(arg target_rpy_deg)</rosparam>
+    <param name="run_harvest_prior" value="$(arg run_harvest_prior)"/>
+    <param name="view_azimuth" value="$(arg view_azimuth)"/>
+    <param name="view_elevation" value="$(arg view_elevation)"/>
+    <param name="show_window" value="$(arg show_window)"/>
+    <param name="block_window" value="$(arg block_window)"/>
+    <param name="figure_file" value="$(arg figure_file)"/>
+  </node>
+</launch>

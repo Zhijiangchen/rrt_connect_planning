@@ -1,0 +1,39 @@
+joint_names:
+  - joint_1
+  - joint_2
+  - joint_3
+  - joint_4
+  - joint_5
+  - joint_6
+
+# Replace these with the limits from the actual URDF/MoveIt config.
+lower_bounds: [-3.04, -3.04, -3.04, -3.04, -3.04, -3.04]
+upper_bounds: [ 3.04,  3.04,  3.04,  3.04,  3.04,  3.04]
+
+# 1 / (upper - lower)^2 for each joint in this example.
+distance_weights:
+  - 0.027055
+  - 0.027055
+  - 0.027055
+  - 0.027055
+  - 0.027055
+  - 0.027055
+
+group_name: manipulator
+
+# "none" is only for initial communication tests.
+# Change to "moveit_service" after MoveIt is running.
+validity_mode: none
+validity_service: /check_state_validity
+validity_wait_timeout: 30.0
+
+planner:
+  max_iterations: 10000
+  extend_step: 0.1396263402
+  connect_tolerance: 0.0349065850
+  goal_bias: 0.10
+  max_joint_step: 0.0174532925
+  max_edge_samples: 1000
+  random_seed: 1
+  shortcut_iterations: 100
+  sample_period: 0.01

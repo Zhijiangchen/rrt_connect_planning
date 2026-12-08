@@ -1,0 +1,10 @@
+build
+devel
+install
+outputs
+.git
+**/__pycache__
+**/*.pyc
+*.bag
+*.gif
+*.mat

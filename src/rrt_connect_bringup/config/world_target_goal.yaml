@@ -1,0 +1,23 @@
+action_name: /rrt_connect/plan_world_target
+world_frame: world
+mounting_mode: pedestal
+
+# Pose of elfin_base_link relative to world.
+base_xyz_world: [0.0, 0.0, 0.0]
+base_rpy_deg: [0.0, 0.0, 0.0]
+
+# Pose of cfg.eeName, normally gripper_tcp, relative to world.
+# Single-target call: keep one XYZ row.
+target_xyz_world: [0.5, 0.0, 0.35]
+target_rpy_deg: [0.0, 90.0, 0.0]
+
+# Production default: leave empty. The /rrt_connect node will read the latest
+# /joint_states message and reorder it to cfg.jointNames.
+joint_names: []
+start_positions: []
+
+allowed_computation_time: 29.0
+desired_trajectory_time: 8.0
+random_seed: 1
+return_diagnostics: true
+output_file: ~/rrt_connect_outputs/world_target.mat

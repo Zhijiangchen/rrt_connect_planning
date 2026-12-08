@@ -1,0 +1,57 @@
+<launch>
+  <!-- 五个连续世界TCP目标：逐段完整规划、组合轨迹严格复检、单个障碍可见GIF -->
+  <arg name="mounting_mode" default="pedestal"/>
+  <arg name="config_file" default="$(find rrt_connect_planner)/config/e03_config.yaml"/>
+  <arg name="urdf_file" default=""/>
+
+  <arg name="base_xyz_world" default="[0.0, -0.2, 0.93]"/>
+  <arg name="base_rpy_deg" default="[0.0, 180.0, 90.0]"/>
+  <arg name="targets_world" default="[[0.20, 0.10, 0.45], [0.30, -0.10, 0.45], [0.40, 0.10, 0.45], [0.20, 0.40, 0.45], [0.20, 0.10, 0.15]]"/>
+  <arg name="target_rpy_deg" default="[-90.0, 0.0, 0.0]"/>
+
+  <arg name="create_gif" default="true"/>
+  <arg name="gif_stride" default="5"/>
+  <arg name="gif_frame_rate" default="20.0"/>
+  <arg name="max_animation_joint_step" default="0.03490658503988659"/>
+  <arg name="gif_live_pause" default="false"/>
+  <arg name="gif_view_mode" default="global"/>
+  <!-- Matplotlib view [azimuth,elevation] deg. -45 means from +X side; 135 is the opposite -X side. -->
+  <arg name="gif_view_azimuth" default="-45.0"/>
+  <arg name="gif_view_elevation" default="25.0"/>
+  <arg name="gif_show_window" default="false"/>
+  <arg name="gif_show_workspace_envelope" default="true"/>
+  <arg name="gif_show_harvest_workspace" default="true"/>
+  <arg name="gif_global_scene_margin_ratio" default="0.10"/>
+
+  <arg name="output_file" default="$(env HOME)/rrt_connect_outputs/continuous_world_targets_result.mat"/>
+  <arg name="failure_file" default="$(env HOME)/rrt_connect_outputs/continuous_world_targets_failed.mat"/>
+  <arg name="gif_file" default="$(env HOME)/rrt_connect_outputs/continuous_world_targets.gif"/>
+
+  <node pkg="rrt_connect_planner"
+        type="test_continuous_world_targets.py"
+        name="test_continuous_world_targets"
+        output="screen">
+    <param name="mounting_mode" value="$(arg mounting_mode)"/>
+    <param name="config_file" value="$(arg config_file)"/>
+    <param name="urdf_file" value="$(arg urdf_file)"/>
+    <rosparam param="base_xyz_world" subst_value="true">$(arg base_xyz_world)</rosparam>
+    <rosparam param="base_rpy_deg" subst_value="true">$(arg base_rpy_deg)</rosparam>
+    <rosparam param="targets_world" subst_value="true">$(arg targets_world)</rosparam>
+    <rosparam param="target_rpy_deg" subst_value="true">$(arg target_rpy_deg)</rosparam>
+    <param name="create_gif" value="$(arg create_gif)"/>
+    <param name="gif_stride" value="$(arg gif_stride)"/>
+    <param name="gif_frame_rate" value="$(arg gif_frame_rate)"/>
+    <param name="max_animation_joint_step" value="$(arg max_animation_joint_step)"/>
+    <param name="gif_live_pause" value="$(arg gif_live_pause)"/>
+    <param name="gif_view_mode" value="$(arg gif_view_mode)"/>
+    <param name="gif_view_azimuth" value="$(arg gif_view_azimuth)"/>
+    <param name="gif_view_elevation" value="$(arg gif_view_elevation)"/>
+    <param name="gif_show_window" value="$(arg gif_show_window)"/>
+    <param name="gif_show_workspace_envelope" value="$(arg gif_show_workspace_envelope)"/>
+    <param name="gif_show_harvest_workspace" value="$(arg gif_show_harvest_workspace)"/>
+    <param name="gif_global_scene_margin_ratio" value="$(arg gif_global_scene_margin_ratio)"/>
+    <param name="output_file" value="$(arg output_file)"/>
+    <param name="failure_file" value="$(arg failure_file)"/>
+    <param name="gif_file" value="$(arg gif_file)"/>
+  </node>
+</launch>

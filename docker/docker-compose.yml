@@ -1,0 +1,48 @@
+services:
+  noetic:
+    build:
+      context: ..
+      dockerfile: docker/noetic/Dockerfile
+    image: rrt-connect:noetic
+    container_name: rrt_connect_noetic
+    network_mode: host
+    ipc: host
+    environment:
+      - ROS_MASTER_URI=http://127.0.0.1:11311
+      - ROS_HOSTNAME=127.0.0.1
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - XAUTHORITY=/root/.Xauthority
+    volumes:
+      - ../src:/ws/src
+      - ../outputs:/root/rrt_connect_outputs
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${XAUTHORITY:-${HOME}/.Xauthority}:/root/.Xauthority:ro
+    working_dir: /ws
+    command: bash
+    stdin_open: true
+    tty: true
+
+  melodic:
+    build:
+      context: ..
+      dockerfile: docker/melodic/Dockerfile
+    image: rrt-connect:melodic
+    container_name: rrt_connect_melodic
+    network_mode: host
+    ipc: host
+    environment:
+      - ROS_MASTER_URI=http://127.0.0.1:11311
+      - ROS_HOSTNAME=127.0.0.1
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - XAUTHORITY=/root/.Xauthority
+    volumes:
+      - ../src:/ws/src
+      - ../outputs:/root/rrt_connect_outputs
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${XAUTHORITY:-${HOME}/.Xauthority}:/root/.Xauthority:ro
+    working_dir: /ws
+    command: bash
+    stdin_open: true
+    tty: true

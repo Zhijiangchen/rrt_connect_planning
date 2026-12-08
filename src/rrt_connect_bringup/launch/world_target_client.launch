@@ -1,0 +1,11 @@
+<launch>
+  <arg name="goal_file"
+       default="$(find rrt_connect_bringup)/config/world_target_goal.yaml"/>
+
+  <node pkg="rrt_connect_bringup"
+        type="send_world_target_goal.py"
+        name="send_world_target_goal"
+        output="screen">
+    <rosparam command="load" file="$(arg goal_file)"/>
+  </node>
+</launch>

@@ -1,0 +1,50 @@
+<launch>
+  <!-- 单个世界TCP目标：IK + RRT + 后处理 + 固定周期time/q/dq/ddq -->
+  <arg name="mounting_mode" default="pedestal"/>
+  <arg name="config_file" default="$(find rrt_connect_planner)/config/e03_config.yaml"/>
+  <arg name="urdf_file" default=""/>
+
+  <arg name="base_xyz_world" default="[0.0, 0.0, 0.0]"/>
+  <arg name="base_rpy_deg" default="[0.0, 0.0, 0.0]"/>
+  <arg name="target_xyz_world" default="[0.5, 0.0, 0.35]"/>
+  <arg name="target_rpy_deg" default="[0.0, 90.0, 0.0]"/>
+  <arg name="use_current_orientation" default="false"/>
+
+  <arg name="run_extended_diagnostics" default="false"/>
+  <arg name="create_gif" default="false"/>
+  <arg name="gif_view_mode" default="global"/>
+  <!-- Matplotlib view [azimuth,elevation] deg. -45 means from +X side; 135 is the opposite -X side. -->
+  <arg name="gif_view_azimuth" default="-45.0"/>
+  <arg name="gif_view_elevation" default="25.0"/>
+  <arg name="gif_show_window" default="false"/>
+  <arg name="gif_show_workspace_envelope" default="true"/>
+  <arg name="gif_show_harvest_workspace" default="true"/>
+  <arg name="gif_global_scene_margin_ratio" default="0.10"/>
+  <arg name="output_file" default="$(env HOME)/rrt_connect_outputs/e03_rrt_control_reference.mat"/>
+  <arg name="gif_file" default="$(env HOME)/rrt_connect_outputs/single_world_target.gif"/>
+
+  <node pkg="rrt_connect_planner"
+        type="test_single_world_target_trajectory.py"
+        name="test_single_world_target_trajectory"
+        output="screen">
+    <param name="mounting_mode" value="$(arg mounting_mode)"/>
+    <param name="config_file" value="$(arg config_file)"/>
+    <param name="urdf_file" value="$(arg urdf_file)"/>
+    <rosparam param="base_xyz_world" subst_value="true">$(arg base_xyz_world)</rosparam>
+    <rosparam param="base_rpy_deg" subst_value="true">$(arg base_rpy_deg)</rosparam>
+    <rosparam param="target_xyz_world" subst_value="true">$(arg target_xyz_world)</rosparam>
+    <rosparam param="target_rpy_deg" subst_value="true">$(arg target_rpy_deg)</rosparam>
+    <param name="use_current_orientation" value="$(arg use_current_orientation)"/>
+    <param name="run_extended_diagnostics" value="$(arg run_extended_diagnostics)"/>
+    <param name="create_gif" value="$(arg create_gif)"/>
+    <param name="gif_view_mode" value="$(arg gif_view_mode)"/>
+    <param name="gif_view_azimuth" value="$(arg gif_view_azimuth)"/>
+    <param name="gif_view_elevation" value="$(arg gif_view_elevation)"/>
+    <param name="gif_show_window" value="$(arg gif_show_window)"/>
+    <param name="gif_show_workspace_envelope" value="$(arg gif_show_workspace_envelope)"/>
+    <param name="gif_show_harvest_workspace" value="$(arg gif_show_harvest_workspace)"/>
+    <param name="gif_global_scene_margin_ratio" value="$(arg gif_global_scene_margin_ratio)"/>
+    <param name="output_file" value="$(arg output_file)"/>
+    <param name="gif_file" value="$(arg gif_file)"/>
+  </node>
+</launch>

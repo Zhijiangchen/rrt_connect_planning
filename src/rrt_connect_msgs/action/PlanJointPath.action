@@ -1,0 +1,27 @@
+# Goal
+sensor_msgs/JointState start_state
+sensor_msgs/JointState goal_state
+float64 allowed_planning_time
+uint32 random_seed
+bool simplify
+---
+# Result
+bool success
+int32 error_code
+string message
+trajectory_msgs/JointTrajectory trajectory
+float64 planning_time
+uint32 iterations
+uint32 start_tree_nodes
+uint32 goal_tree_nodes
+uint64 state_checks
+uint64 edge_checks
+float64 raw_path_length
+float64 final_path_length
+---
+# Feedback
+string stage
+uint32 iteration
+uint32 start_tree_nodes
+uint32 goal_tree_nodes
+float64 closest_tree_distance

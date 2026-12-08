@@ -1,0 +1,13 @@
+<launch>
+  <arg name="mounting_mode" default="pedestal"/>
+  <arg name="config_file"
+       default="$(find rrt_connect_planner)/config/e03_config.yaml"/>
+
+  <node pkg="rrt_connect_planner"
+        type="test_obstacle_create.py"
+        name="test_obstacle_create"
+        output="screen">
+    <param name="mounting_mode" value="$(arg mounting_mode)"/>
+    <param name="config_file" value="$(arg config_file)"/>
+  </node>
+</launch>

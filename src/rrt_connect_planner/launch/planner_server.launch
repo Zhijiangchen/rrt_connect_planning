@@ -1,0 +1,31 @@
+<launch>
+  <arg name="config_yaml"
+       default="$(find rrt_connect_planner)/config/e03_config.yaml"/>
+  <arg name="urdf_path" default=""/>
+  <arg name="joint_states_topic" default="/joint_states"/>
+  <arg name="default_mounting_mode" default="pedestal"/>
+  <arg name="joint_state_wait_timeout" default="2.0"/>
+  <arg name="joint_state_max_age" default="1.0"/>
+  <arg name="warm_parallel_pool" default="true"/>
+  <arg name="validate_multi_target_path" default="true"/>
+
+  <!--
+    Exactly one ROS node runs the complete chain. Its primary action is:
+      /rrt_connect/plan_world_target
+  -->
+  <node pkg="rrt_connect_planner"
+        type="rrt_connect_action_server.py"
+        name="rrt_connect"
+        output="screen"
+        required="true">
+    <param name="config_yaml" value="$(arg config_yaml)"/>
+    <param name="urdf_path" value="$(arg urdf_path)"/>
+    <param name="joint_states_topic" value="$(arg joint_states_topic)"/>
+    <param name="default_mounting_mode" value="$(arg default_mounting_mode)"/>
+    <param name="joint_state_wait_timeout"
+           value="$(arg joint_state_wait_timeout)"/>
+    <param name="joint_state_max_age" value="$(arg joint_state_max_age)"/>
+    <param name="warm_parallel_pool" value="$(arg warm_parallel_pool)"/>
+    <param name="validate_multi_target_path" value="$(arg validate_multi_target_path)"/>
+  </node>
+</launch>

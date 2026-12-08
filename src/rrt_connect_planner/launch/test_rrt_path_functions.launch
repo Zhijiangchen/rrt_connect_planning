@@ -1,0 +1,15 @@
+<launch>
+  <arg name="mounting_mode" default="pedestal"/>
+  <arg name="config_file"
+       default="$(find rrt_connect_planner)/config/e03_config.yaml"/>
+  <arg name="require_valid" default="false"/>
+
+  <node pkg="rrt_connect_planner"
+        type="test_rrt_path_functions.py"
+        name="test_rrt_path_functions"
+        output="screen">
+    <param name="mounting_mode" value="$(arg mounting_mode)"/>
+    <param name="config_file" value="$(arg config_file)"/>
+    <param name="require_valid" value="$(arg require_valid)"/>
+  </node>
+</launch>

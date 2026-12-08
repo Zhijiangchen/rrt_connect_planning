@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>rrt_connect_planner</name>
+  <version>0.20.0</version>
+  <description>
+    Single-node world-frame gripper-TCP RRT trajectory planner with Pinocchio collision checking and time-parameterized output.
+  </description>
+
+  <maintainer email="your_email@example.com">your_name</maintainer>
+  <license>BSD-3-Clause</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <!-- ROS 通信依赖 -->
+  <depend>actionlib</depend>
+  <depend>geometry_msgs</depend>
+  <depend>moveit_msgs</depend>
+  <depend>rospy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>trajectory_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <depend>rrt_connect_msgs</depend>
+
+  <!-- Python/机器人模型运行依赖 -->
+  <depend>pinocchio</depend>
+  <depend>hpp-fcl</depend>
+
+  <!--
+    rosdep 会根据 Melodic/Noetic 的 Python 主版本解析这些键。
+    代码本身保持 Python 2.7 / Python 3 共同语法。
+  -->
+  <exec_depend>python-numpy</exec_depend>
+  <exec_depend>python-scipy</exec_depend>
+  <exec_depend>python-matplotlib</exec_depend>
+  <exec_depend>python-pil</exec_depend>
+
+  <!--
+    trimesh是可选的Visual mesh加载后端；未安装时可视化自动退化为关节骨架。
+    不把它设为强制rosdep，以免影响无图形服务器上的规划功能。
+  -->
+
+  <!--
+    Python toppra是可选后端：requireTOPPRA=true时必须在运行环境单独安装；
+    不设为整个包的强制rosdep，避免没有TOPP-RA时阻止其他算法运行。
+  -->
+  <exec_depend>python-rospkg</exec_depend>
+  <exec_depend>python-yaml</exec_depend>
+
+  <!--
+    必须与 elfin_description/package.xml 中的 <name> 完全一致。
+  -->
+  <exec_depend>elfin_description</exec_depend>
+
+  <export/>
+</package>

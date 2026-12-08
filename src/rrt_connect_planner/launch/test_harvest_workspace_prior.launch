@@ -1,0 +1,13 @@
+<launch>
+  <arg name="mounting_mode" default="pedestal"/>
+  <arg name="config_file"
+       default="$(find rrt_connect_planner)/config/e03_config.yaml"/>
+
+  <node pkg="rrt_connect_planner"
+        type="test_harvest_workspace_prior.py"
+        name="test_harvest_workspace_prior"
+        output="screen">
+    <param name="mounting_mode" value="$(arg mounting_mode)"/>
+    <param name="config_file" value="$(arg config_file)"/>
+  </node>
+</launch>
